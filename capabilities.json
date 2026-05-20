@@ -1,0 +1,435 @@
+{
+  "privileges": [],
+  "dataRoles": [
+    {
+      "name": "trend",
+      "kind": "Grouping",
+      "displayName": "Trendline axis"
+    },
+    {
+      "name": "category",
+      "kind": "Grouping",
+      "displayName": "Catégorie"
+    },
+    {
+      "name": "measure",
+      "kind": "Measure",
+      "displayName": "Measure"
+    },
+    {
+      "name": "openPoints",
+      "kind": "Measure",
+      "displayName": "Open points"
+    },
+    {
+      "name": "closedPoints",
+      "kind": "Measure",
+      "displayName": "Closed points"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "trend"
+          },
+          "dataReductionAlgorithm": {
+            "window": {
+              "count": 60
+            }
+          }
+        },
+        "values": {
+          "group": {
+            "by": "category",
+            "select": [
+              {
+                "bind": {
+                  "to": "measure"
+                }
+              },
+              {
+                "bind": {
+                  "to": "openPoints"
+                }
+              },
+              {
+                "bind": {
+                  "to": "closedPoints"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "displayMode": {
+      "displayName": "Mode d'affichage",
+      "properties": {
+        "mode": {
+          "displayName": "Mode",
+          "type": {
+            "enumeration": [
+              {
+                "value": "compact",
+                "displayName": "Mode compact"
+              },
+              {
+                "value": "normal",
+                "displayName": "Mode normal"
+              },
+              {
+                "value": "details",
+                "displayName": "Mode Détails"
+              }
+            ]
+          }
+        },
+        "detailsColumns": {
+          "displayName": "Nb colonnes",
+          "type": {
+            "numeric": true
+          }
+        },
+        "detailsRowHeight": {
+          "displayName": "Hauteur des lignes",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "general": {
+      "displayName": "Général",
+      "properties": {
+        "padding": {
+          "displayName": "Padding",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "header": {
+      "displayName": "En-tête",
+      "properties": {
+        "showTitle": {
+          "displayName": "Afficher le titre",
+          "type": {
+            "bool": true
+          }
+        },
+        "titleFontSize": {
+          "displayName": "Taille police",
+          "type": {
+            "numeric": true
+          }
+        },
+        "titleColor": {
+          "displayName": "Couleur",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "kpi": {
+      "displayName": "KPI",
+      "properties": {
+        "show": {
+          "displayName": "Afficher",
+          "type": {
+            "bool": true
+          }
+        },
+        "fontSize": {
+          "displayName": "Taille police",
+          "type": {
+            "numeric": true
+          }
+        },
+        "color": {
+          "displayName": "Couleur",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "label": {
+      "displayName": "Libellé",
+      "properties": {
+        "show": {
+          "displayName": "Afficher",
+          "type": {
+            "bool": true
+          }
+        },
+        "fontSize": {
+          "displayName": "Taille police",
+          "type": {
+            "numeric": true
+          }
+        },
+        "color": {
+          "displayName": "Couleur",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "maxItems": {
+          "displayName": "Nb max éléments",
+          "type": {
+            "numeric": true
+          }
+        },
+        "fallback": {
+          "displayName": "Libellé par défaut",
+          "type": {
+            "text": true
+          }
+        }
+      }
+    },
+    "chart": {
+      "displayName": "Chart",
+      "properties": {
+        "showAxes": {
+          "displayName": "Afficher axes",
+          "type": {
+            "bool": true
+          }
+        },
+        "showGrid": {
+          "displayName": "Afficher grille",
+          "type": {
+            "bool": true
+          }
+        },
+        "yStartAtZero": {
+          "displayName": "Y démarre à zéro",
+          "type": {
+            "bool": true
+          }
+        },
+        "xTicks": {
+          "displayName": "Graduations X",
+          "type": {
+            "numeric": true
+          }
+        },
+        "yTicks": {
+          "displayName": "Graduations Y",
+          "type": {
+            "numeric": true
+          }
+        },
+        "axisColor": {
+          "displayName": "Couleur axes",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "gridColor": {
+          "displayName": "Couleur grille",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "gridOpacity": {
+          "displayName": "Opacité grille",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "line": {
+      "displayName": "Courbe",
+      "properties": {
+        "smooth": {
+          "displayName": "Lissage",
+          "type": {
+            "bool": true
+          }
+        },
+        "lineWidth": {
+          "displayName": "Épaisseur",
+          "type": {
+            "numeric": true
+          }
+        },
+        "autoColor": {
+          "displayName": "Couleur auto",
+          "type": {
+            "bool": true
+          }
+        },
+        "upColor": {
+          "displayName": "Couleur hausse",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "downColor": {
+          "displayName": "Couleur baisse",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "flatColor": {
+          "displayName": "Couleur stable",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "lastBox": {
+      "displayName": "Dernière valeur",
+      "properties": {
+        "show": {
+          "displayName": "Afficher",
+          "type": {
+            "bool": true
+          }
+        },
+        "fontSize": {
+          "displayName": "Taille police",
+          "type": {
+            "numeric": true
+          }
+        },
+        "textColor": {
+          "displayName": "Couleur texte",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "bgColor": {
+          "displayName": "Couleur fond",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "borderColor": {
+          "displayName": "Couleur bordure",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "hover": {
+      "displayName": "Survol",
+      "properties": {
+        "enabled": {
+          "displayName": "Activer",
+          "type": {
+            "bool": true
+          }
+        },
+        "crossColor": {
+          "displayName": "Couleur curseur",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "crossOpacity": {
+          "displayName": "Opacité",
+          "type": {
+            "numeric": true
+          }
+        },
+        "dotRadius": {
+          "displayName": "Rayon point",
+          "type": {
+            "numeric": true
+          }
+        },
+        "dotColor": {
+          "displayName": "Couleur point",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "boxBg": {
+          "displayName": "Fond info-bulle",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "boxBorder": {
+          "displayName": "Bordure info-bulle",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "supportsHighlight": true
+}

@@ -1,0 +1,4 @@
+import powerbiVisualsApi from "powerbi-visuals-api";
+import IVisualPlugin = powerbiVisualsApi.visuals.plugins.IVisualPlugin;
+declare var KpiSparklineAnalytics_8d7f2b3c_0b5a_4f65_9a1e_6a2d8f4c1e77: IVisualPlugin;
+export default KpiSparklineAnalytics_8d7f2b3c_0b5a_4f65_9a1e_6a2d8f4c1e77;

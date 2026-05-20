@@ -1,0 +1,25 @@
+{
+  "visual": {
+    "name": "KpiSparklineAnalytics",
+    "displayName": "Kpi Sparkline Analytics",
+    "guid": "KpiSparklineAnalytics_8d7f2b3c_0b5a_4f65_9a1e_6a2d8f4c1e77",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Indicateur KPI avec courbe, axes, grille et curseur de lecture au survol",
+    "supportUrl": "https://example.com/support",
+    "gitHubUrl": "https://example.com/repo"
+  },
+  "apiVersion": "5.11.0",
+  "author": {
+    "name": "Antony Zekian",
+    "email": "zekian.antony@hotmail.fr"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": "dependencies.json",
+  "stringResources": []
+}
