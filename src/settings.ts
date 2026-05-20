@@ -5,25 +5,21 @@ import FormattingSettingsCard = formattingSettings.SimpleCard;
 import FormattingSettingsSlice = formattingSettings.Slice;
 import FormattingSettingsModel = formattingSettings.Model;
 
-class DataPointCardSettings extends FormattingSettingsCard {
-    defaultColor = new formattingSettings.ColorPicker({
-        name: "defaultColor",
-        displayName: "Default color",
-        value: { value: "" }
-    });
+// GENERAL CARD (padding) -> correspond à objects.general.properties.padding
+class GeneralCardSettings extends FormattingSettingsCard {
+  padding = new formattingSettings.NumUpDown({
+    name: "padding",
+    displayName: "Padding",
+    value: 6
+  });
 
-    showAllDataPoints = new formattingSettings.ToggleSwitch({
-        name: "showAllDataPoints",
-        displayName: "Show all",
-        value: true
-    });
+  name: string = "general";
+  displayName: string = "Général";
 
-    name: string = "dataPoint";
-    displayName: string = "Data colors";
-    slices: Array<FormattingSettingsSlice> = [this.defaultColor, this.showAllDataPoints];
+  slices: Array<FormattingSettingsSlice> = [this.padding];
 }
 
 export class VisualFormattingSettingsModel extends FormattingSettingsModel {
-    dataPointCard = new DataPointCardSettings();
-    cards = [this.dataPointCard];
+  generalCard = new GeneralCardSettings();
+  cards = [this.generalCard];
 }

@@ -5,6 +5,8 @@ import VisualUpdateOptions = powerbi.extensibility.visual.VisualUpdateOptions;
 import EnumerateVisualObjectInstancesOptions = powerbi.EnumerateVisualObjectInstancesOptions;
 import VisualObjectInstance = powerbi.VisualObjectInstance;
 export declare class Visual implements powerbi.extensibility.visual.IVisual {
+    private formattingSettingsService;
+    private formattingSettings;
     private root;
     private rootSvg;
     private layer;
@@ -53,4 +55,5 @@ export declare class Visual implements powerbi.extensibility.visual.IVisual {
     private clientToSvgPoint;
     private drawOpenClosedMiniStack;
     private drawOpenClosedMiniStackCentered;
+    getFormattingModel(): powerbi.visuals.FormattingModel;
 }

@@ -12,6 +12,10 @@ import EnumerateVisualObjectInstancesOptions = powerbi.EnumerateVisualObjectInst
 import VisualObjectInstance = powerbi.VisualObjectInstance;
 import DataView = powerbi.DataView;
 
+import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
+import { VisualFormattingSettingsModel } from "./settings";
+
+
 type TextProps = {
   text?: string;
   fontFamily: string;
@@ -134,6 +138,9 @@ type XAxisPlan = {
 };
 
 export class Visual implements powerbi.extensibility.visual.IVisual {
+  
+  private formattingSettingsService: FormattingSettingsService;
+  private formattingSettings: VisualFormattingSettingsModel;
   private root: HTMLDivElement;
   private rootSvg: SVGSVGElement;
   private layer: SVGElement;
@@ -193,6 +200,8 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   };
 
   constructor(options: VisualConstructorOptions) {
+	this.formattingSettingsService = new FormattingSettingsService();
+	this.formattingSettings = new VisualFormattingSettingsModel();
     this.root = document.createElement("div");
     this.root.style.width = "100%";
     this.root.style.height = "100%";
@@ -219,6 +228,14 @@ public update(options: VisualUpdateOptions): void {
   this.rootSvg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
 
   this.readSettings(dv);
+  
+
+this.formattingSettings =
+    this.formattingSettingsService.populateFormattingSettingsModel(
+        VisualFormattingSettingsModel,
+        options.dataViews[0]   
+    );
+
 
   if (vw < UX.MIN_VIEW_W || vh < UX.MIN_VIEW_H) return;
 
@@ -2356,4 +2373,8 @@ private drawOpenClosedMiniStackCentered(
   );
 }
 
+
+public getFormattingModel(): powerbi.visuals.FormattingModel {
+  return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
+}
 }
